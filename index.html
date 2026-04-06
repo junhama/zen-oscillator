@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="癒しの周波数ジェネレーター。432Hz、528Hzなどのソルフェジオ周波数でリラックス。PWA対応。">
+<title>Zen Oscillator V2 | 禅の周波数</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-container">
+<header class="header" role="banner">
+<div class="logo-wrapper">
+<span class="logo-icon" aria-hidden="true">〰️</span>
+<h1 class="logo">Zen Oscillator V2</h1>
+</div>
+<button class="theme-toggle" aria-label="テーマ切替">
+<span class="theme-icon">☀️</span>
+</button>
+</header>
+<main class="main">
+<section class="visualizer-section" aria-label="波形ビジュアライザー">
+<div class="visualizer-container">
+<canvas id="waveform" class="waveform-canvas"></canvas>
+<div class="frequency-display">
+<span id="current-freq" class="freq-value">432</span>
+<span class="unit">Hz</span>
+</div>
+</div>
+</section>
+<section class="controls-section" aria-label="コントロール">
+<div class="controls">
+<fieldset class="preset-group">
+<legend class="sr-only">周波数プリセット</legend>
+<div class="preset-section-title">基本周波数</div>
+<div class="preset-buttons">
+<button class="preset-btn active" data-freq="432" data-pack="free" aria-pressed="true">432Hz</button>
+<button class="preset-btn" data-freq="440" data-pack="free" aria-pressed="false">440Hz</button>
+<button class="preset-btn" data-freq="528" data-pack="free" aria-pressed="false">528Hz</button>
+</div>
+<div class="preset-section-title">ソルフェジオ周波数 <span class="pack-badge solfeggio">¥480</span></div>
+<div class="preset-buttons">
+<button class="preset-btn premium" data-freq="396" data-pack="solfeggio" aria-pressed="false">396Hz 解放</button>
+<button class="preset-btn premium" data-freq="417" data-pack="solfeggio" aria-pressed="false">417Hz 変化</button>
+<button class="preset-btn premium" data-freq="639" data-pack="solfeggio" aria-pressed="false">639Hz 愛</button>
+<button class="preset-btn premium" data-freq="741" data-pack="solfeggio" aria-pressed="false">741Hz 浄化</button>
+<button class="preset-btn premium" data-freq="852" data-pack="solfeggio" aria-pressed="false">852Hz 直感</button>
+</div>
+<div class="preset-section-title">シューマン共振 <span class="pack-badge schumann">¥360</span></div>
+<div class="preset-buttons">
+<button class="preset-btn premium" data-freq="7.83" data-pack="schumann" aria-pressed="false">7.83Hz 基本</button>
+<button class="preset-btn premium" data-freq="14.3" data-pack="schumann" aria-pressed="false">14.3Hz 上級</button>
+<button class="preset-btn premium" data-freq="20.8" data-pack="schumann" aria-pressed="false">20.8Hz 最上</button>
+</div>
+<div class="preset-buttons">
+<button class="preset-btn custom" data-freq="custom" aria-pressed="false">カスタム</button>
+</div>
+</fieldset>
+<div class="slider-group">
+<div class="slider-header">
+<label for="freq-slider">周波数調整</label>
+<span class="slider-value" id="slider-freq-value">432 Hz</span>
+</div>
+<input type="range" id="freq-slider" min="1" max="1000" value="432" aria-label="周波数調整スライダー">
+</div>
+<div class="slider-group volume-group">
+<div class="slider-header">
+<label for="volume-slider">音量</label>
+<span class="slider-value" id="slider-volume-value">50%</span>
+</div>
+<input type="range" id="volume-slider" min="0" max="100" value="50" aria-label="音量調整スライダー">
+</div>
+<div class="timer-group">
+<div class="timer-header">
+<label for="timer-select">自動停止</label>
+<div id="timer-remaining" class="timer-remaining" aria-live="polite"></div>
+</div>
+<div class="timer-controls">
+<select id="timer-select" aria-label="自動停止タイマー">
+<option value="0">OFF</option>
+<option value="5">5分</option>
+<option value="10">10分</option>
+<option value="15">15分</option>
+<option value="30">30分</option>
+<option value="60">60分</option>
+<option value="120">2時間</option>
+<option value="180">3時間</option>
+<option value="240">4時間</option>
+<option value="480">8時間</option>
+</select>
+<button id="timer-reset" class="timer-reset-btn" aria-label="タイマーリセット">↺</button>
+</div>
+<p class="timer-note" style="font-size: 0.75rem; color: var(--color-text-tertiary); margin-top: 0.5rem;">※2時間以上は Pro プランでご利用いただけます</p>
+</div>
+<button id="play-btn" class="play-btn" aria-label="再生開始">
+<span>▶</span>
+<span>開始</span>
+</button>
+</div>
+</section>
+</main>
+<!-- BMC Footer -->
+<footer role="contentinfo" aria-label="フッター">
+<div class="footer-content">
+<p>開発をサポート</p>
+<a href="https://www.buymeacoffee.com/" class="bmc-button" target="_blank" rel="noopener noreferrer" aria-label="Buy Me a Coffeeでサポートする">
+<span class="bmc-icon">🍵</span>
+<span>Buy Me a Coffee</span>
+</a>
+</div>
+</footer>
+<div id="sleep-indicator" class="sleep-indicator">💤 スリープモードで再生中</div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
